@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>משפחה שלנו – רשימות ומטלות</title>
+  <title>המשפחה שלנו – רשימות ומשימות</title>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -26,7 +26,6 @@
       --trans:     all 0.22s cubic-bezier(.4,0,.2,1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Heebo', sans-serif;
       background: var(--bg);
@@ -65,7 +64,6 @@
       animation: spin .8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { color: var(--muted); font-size: .95rem; }
 
     .screen { display: none; flex-direction: column; min-height: 100vh; }
     .screen.active { display: flex; animation: fadeIn .28s ease; }
@@ -85,143 +83,113 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.1rem; transition: var(--trans);
     }
-    .topbar-back:hover { background: var(--border); }
 
-    /* Auth */
+    /* Auth Screen */
     #screen-auth {
       align-items: center; justify-content: center;
       padding: 32px 24px;
       background: linear-gradient(160deg, #fff9f5 0%, #f0ede8 100%);
+      overflow-y: auto;
     }
-    .auth-logo { font-size: 3.2rem; margin-bottom: 8px; animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
-    @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .auth-headline { font-size: 1.7rem; font-weight: 800; color: var(--text); text-align: center; margin-bottom: 4px; line-height: 1.2; }
-    .auth-sub { color: var(--muted); text-align: center; margin-bottom: 32px; font-size: .95rem; }
-    .auth-card { width: 100%; background: var(--surface); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); }
-    .auth-tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 24px; }
-    .auth-tab { flex: 1; padding: 9px 0; font-size: .92rem; font-weight: 600; border-radius: 8px; background: transparent; color: var(--muted); transition: var(--trans); }
-    .auth-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .field input { width: 100%; padding: 13px 14px; background: var(--surface2); border-radius: var(--radius-sm); font-size: 1rem; color: var(--text); border: 1.5px solid transparent; transition: var(--trans); }
+    .auth-logo { font-size: 3.2rem; margin-bottom: 8px; }
+    .auth-headline { font-size: 1.7rem; font-weight: 800; text-align: center; margin-bottom: 4px; }
+    .auth-sub { color: var(--muted); text-align: center; margin-bottom: 24px; font-size: .95rem; }
+    .auth-card { width: 100%; background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; padding: 12px 14px; background: var(--surface2); border-radius: var(--radius-sm); font-size: 1rem; color: var(--text); border: 1.5px solid transparent; transition: var(--trans); }
     .field input:focus { border-color: var(--accent); background: #fff; }
-    .btn-primary { width: 100%; padding: 14px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700; border-radius: var(--radius-sm); transition: var(--trans); margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(0); }
-    .btn-primary:disabled { opacity: .6; pointer-events: none; }
-    .auth-err { color: var(--red); font-size: .84rem; background: #fef2f2; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; display: none; }
-    .auth-err.show { display: block; }
+    .btn-primary { width: 100%; padding: 14px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700; border-radius: var(--radius-sm); transition: var(--trans); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+    .btn-primary:hover { opacity: .88; }
+    .auth-toggle { text-align: center; margin-top: 16px; font-size: .9rem; color: var(--accent); cursor: pointer; font-weight: 600; }
 
     /* Dashboard */
-    #screen-dashboard { background: var(--bg); }
     .dash-header { background: var(--surface); padding: 24px 20px 20px; border-bottom: 1.5px solid var(--border); }
     .dash-greeting { font-size: .88rem; color: var(--muted); }
     .dash-name { font-size: 1.5rem; font-weight: 800; margin-bottom: 2px; }
     .dash-tagline { font-size: .9rem; color: var(--muted); }
     .dash-content { flex: 1; padding: 20px; overflow-y: auto; }
-    .section-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    
+    .tabs-container { display: flex; gap: 8px; margin-bottom: 16px; background: var(--surface2); padding: 4px; border-radius: var(--radius-sm); }
+    .tab-btn { flex: 1; padding: 8px; text-align: center; font-weight: 600; font-size: .9rem; border-radius: 8px; transition: var(--trans); background: transparent; color: var(--muted); }
+    .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+    .section-title { font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
     .lists-grid { display: flex; flex-direction: column; gap: 12px; }
     .list-card { background: var(--surface); border-radius: var(--radius); padding: 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.05); cursor: pointer; border: 1.5px solid transparent; transition: var(--trans); position: relative; overflow: hidden; }
     .list-card::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; border-radius: 0 var(--radius) var(--radius) 0; }
-    .list-card:hover { border-color: var(--border); transform: translateX(-2px); box-shadow: var(--shadow); }
-    .list-card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .list-card:hover { border-color: var(--border); transform: translateX(-2px); }
+    .list-card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
     .list-card-info { flex: 1; }
-    .list-card-name { font-weight: 700; font-size: 1rem; margin-bottom: 3px; }
-    .list-card-meta { font-size: .82rem; color: var(--muted); }
-    .list-card-arrow { color: var(--muted); font-size: 1.1rem; }
+    .list-card-name { font-weight: 700; font-size: 1rem; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .list-card-meta { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+    .badge-privacy { font-size: 0.72rem; padding: 2px 6px; background: #eee; border-radius: 4px; font-weight: 600; display: inline-block; }
+    .badge-privacy.private { background: #fee; color: var(--red); }
+    .badge-privacy.shared { background: #eef; color: var(--blue); }
+    
     .color-green .list-card-icon { background: #e8f5ee; } .color-green::before { background: var(--green); }
     .color-blue .list-card-icon  { background: #e8eef8; } .color-blue::before  { background: var(--blue); }
     .color-purple .list-card-icon{ background: #f0ecf9; } .color-purple::before{ background: var(--purple); }
     .color-orange .list-card-icon{ background: #fef3e8; } .color-orange::before{ background: var(--accent2); }
     .color-red .list-card-icon   { background: #fdecea; } .color-red::before   { background: var(--red); }
 
-    .fab { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; padding: 15px 28px; border-radius: 100px; font-size: 1rem; font-weight: 700; box-shadow: 0 8px 24px rgba(232,98,42,.38); display: flex; align-items: center; gap: 8px; transition: var(--trans); z-index: 20; }
-    .fab:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 12px 32px rgba(232,98,42,.45); }
+    .fab { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; padding: 15px 28px; border-radius: 100px; font-size: 1rem; font-weight: 700; box-shadow: 0 8px 24px rgba(232,98,42,.38); display: flex; align-items: center; gap: 8px; z-index: 20; }
 
-    /* List view */
-    #screen-list { background: var(--bg); }
+    /* List View */
     .list-view-header { background: var(--surface); border-bottom: 1.5px solid var(--border); }
     .list-view-hero { padding: 20px 20px 16px; display: flex; align-items: center; gap: 14px; }
-    .list-hero-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+    .list-hero-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; background: var(--surface2); }
     .list-hero-name { font-size: 1.3rem; font-weight: 800; }
     .list-hero-meta { font-size: .85rem; color: var(--muted); }
-    .list-actions { display: flex; gap: 6px; padding: 0 20px 16px; flex-wrap: wrap; }
-    .btn-outline { flex: 1; min-width: 80px; padding: 10px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: transparent; font-size: .85rem; font-weight: 600; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--trans); }
-    .btn-outline:hover { background: var(--surface2); }
-    .btn-outline.btn-danger-outline:hover { background: #fdecea; border-color: var(--red); color: var(--red); }
+    .list-actions { display: flex; gap: 6px; padding: 0 20px 16px; }
+    .btn-outline { flex: 1; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: transparent; font-size: .85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .btn-outline.btn-danger:hover { background: #fdecea; border-color: var(--red); color: var(--red); }
+    
     .list-content { flex: 1; padding: 16px 20px; overflow-y: auto; }
-    .add-item-bar { display: flex; gap: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 8px 8px 8px 14px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
-    .add-item-bar input { flex: 1; font-size: 1rem; color: var(--text); background: transparent; }
-    .add-item-bar input::placeholder { color: var(--muted); }
-    .btn-add { width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; transition: var(--trans); flex-shrink: 0; }
-    .btn-add:hover { opacity: .85; }
+    .add-item-bar { display: flex; gap: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 8px 8px 8px 14px; margin-bottom: 20px; }
+    .add-item-bar input { flex: 1; font-size: 1rem; background: transparent; }
+    .btn-add { width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+
     .progress-wrap { margin-bottom: 16px; }
     .progress-label { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
     .progress-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--green); border-radius: 99px; transition: width .4s ease; }
+    .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .3s ease; }
+
     .items-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.05); transition: var(--trans); animation: slideIn .22s ease; }
-    @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+    .task-item { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.05); }
     .task-item.done { opacity: .6; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
-    .checkbox { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: var(--trans); }
+    .checkbox { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .checkbox.checked { background: var(--green); border-color: var(--green); }
-    .checkbox.checked::after { content: '✓'; color: #fff; font-size: .85rem; font-weight: 700; }
-    .task-text { flex: 1; font-size: .97rem; line-height: 1.4; }
-    .task-delete { width: 28px; height: 28px; border-radius: 8px; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: .95rem; transition: var(--trans); opacity: 0; }
-    .task-item:hover .task-delete { opacity: 1; }
-    .task-delete:hover { background: #fdecea; color: var(--red); }
-    .section-divider { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 12px 0 6px; }
+    .checkbox.checked::after { content: '✓'; color: #fff; font-size: .85rem; }
+    .task-text { flex: 1; font-size: .97rem; }
+    .task-meta { font-size: 0.75rem; color: var(--muted); margin-right: 6px; }
+    .task-delete { background: transparent; color: var(--muted); font-size: .95rem; padding: 4px; }
+
+    /* Privacy Choice Options */
+    .privacy-selector { display: flex; gap: 12px; margin-top: 6px; margin-bottom: 12px; }
+    .privacy-option { flex: 1; padding: 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; transition: var(--trans); }
+    .privacy-option.selected { border-color: var(--accent); background: #fef3ee; color: var(--accent); font-weight: 700; }
+    .privacy-option div:first-child { font-size: 1.3rem; margin-bottom: 2px; }
+    .privacy-option div:last-child { font-size: 0.78rem; color: var(--muted); }
 
     /* Modals */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
     .modal-overlay.open { opacity: 1; pointer-events: all; }
-    .modal { background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; padding: 28px 24px 36px; width: 100%; max-width: 480px; transform: translateY(60px); transition: transform .3s cubic-bezier(.4,0,.2,1); }
-    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal { background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; padding: 28px 24px 36px; width: 100%; max-width: 480px; }
     .modal-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
     .modal-sub { font-size: .88rem; color: var(--muted); margin-bottom: 20px; }
-    .modal-field { margin-bottom: 14px; }
-    .modal-field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .modal-field input { width: 100%; padding: 13px 14px; background: var(--surface2); border-radius: var(--radius-sm); font-size: 1rem; color: var(--text); border: 1.5px solid transparent; transition: var(--trans); font-family: inherit; }
-    .modal-field input:focus { border-color: var(--accent); background: #fff; }
     .emoji-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .emoji-option { width: 42px; height: 42px; border-radius: 10px; background: var(--surface2); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid transparent; transition: var(--trans); }
+    .emoji-option { width: 42px; height: 42px; border-radius: 10px; background: var(--surface2); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid transparent; }
     .emoji-option.selected { border-color: var(--accent); background: #fef3ee; }
     .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
-    .btn-cancel { flex: 1; padding: 13px; background: var(--surface2); color: var(--text); border-radius: var(--radius-sm); font-weight: 600; font-size: .95rem; transition: var(--trans); }
-    .btn-cancel:hover { background: var(--border); }
-    .btn-confirm { flex: 2; padding: 13px; background: var(--accent); color: #fff; border-radius: var(--radius-sm); font-weight: 700; font-size: .95rem; transition: var(--trans); display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-confirm:hover { opacity: .88; }
-    .btn-confirm:disabled { opacity: .6; pointer-events: none; }
-
-    /* Toast */
-    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-60px); background: #1a1714; color: #fff; padding: 12px 20px; border-radius: 100px; font-size: .9rem; font-weight: 600; z-index: 200; transition: transform .3s cubic-bezier(.34,1.56,.64,1); white-space: nowrap; pointer-events: none; }
+    .btn-cancel { flex: 1; padding: 13px; background: var(--surface2); border-radius: var(--radius-sm); font-weight: 600; }
+    .btn-confirm { flex: 2; padding: 13px; background: var(--accent); color: #fff; border-radius: var(--radius-sm); font-weight: 700; }
+    
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-60px); background: #1a1714; color: #fff; padding: 12px 20px; border-radius: 100px; font-size: .9rem; font-weight: 600; z-index: 200; transition: transform .3s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* Empty state */
     .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
-    .empty-state-icon { font-size: 3rem; margin-bottom: 12px; opacity: .5; }
-    .empty-state-text { font-size: .95rem; }
-
-    /* User menu */
-    .user-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 700; cursor: pointer; transition: var(--trans); }
-    .user-btn:hover { opacity: .85; }
-    .user-dropdown { position: absolute; top: 68px; left: 20px; background: var(--surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); border: 1px solid var(--border); min-width: 180px; z-index: 50; overflow: hidden; display: none; }
-    .user-dropdown.open { display: block; animation: fadeIn .18s ease; }
-    .user-dropdown-item { padding: 12px 16px; font-size: .92rem; cursor: pointer; transition: background .15s; display: flex; align-items: center; gap: 10px; }
-    .user-dropdown-item:hover { background: var(--surface2); }
-    .user-dropdown-item.danger { color: var(--red); }
-    .user-email { padding: 12px 16px; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--border); }
-
-    /* Share chips */
-    .shared-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .shared-chip { background: var(--surface2); border-radius: 100px; padding: 4px 12px 4px 8px; font-size: .82rem; display: flex; align-items: center; gap: 6px; }
-    .chip-remove { cursor: pointer; color: var(--muted); font-size: .9rem; }
-    .chip-remove:hover { color: var(--red); }
-
-    /* Realtime indicator */
-    .realtime-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; margin-left: 6px; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+    .user-btn { padding: 6px 12px; background: var(--surface2); border-radius: 20px; font-size: .85rem; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -229,30 +197,29 @@
 
   <div id="loading-overlay">
     <div class="spinner"></div>
-    <div class="loading-text">מתחבר...</div>
+    <div style="color:var(--muted); font-size:.95rem;">טוען את הרשימות המאובטחות...</div>
   </div>
 
   <div id="screen-auth" class="screen">
     <div class="auth-logo">🏠</div>
-    <h1 class="auth-headline">המשפחה שלנו</h1>
-    <p class="auth-sub">רשימות משותפות לכל המשפחה</p>
+    <h1 class="auth-headline" id="auth-title">התחברות למשפחה</h1>
+    <p class="auth-sub" id="auth-subtitle">מחוברים יחד בעזרת סיסמת משפחה משותפת</p>
+    
     <div class="auth-card">
-      <div class="auth-tabs">
-        <button class="auth-tab active" onclick="switchTab('login')">כניסה</button>
-        <button class="auth-tab" onclick="switchTab('signup')">הרשמה</button>
+      <div class="field" id="field-username" style="display:none">
+        <label>השם שלך</label>
+        <input type="text" id="auth-name" placeholder="למשל: הראל, אמא, אבא..." />
       </div>
-      <div class="auth-err" id="auth-err"></div>
-      <div id="tab-login">
-        <div class="field"><label>אימייל</label><input type="email" id="login-email" placeholder="you@example.com" /></div>
-        <div class="field"><label>סיסמה</label><input type="password" id="login-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')handleLogin()" /></div>
-        <button class="btn-primary" id="btn-login" onclick="handleLogin()">כניסה לחשבון</button>
+      <div class="field">
+        <label>כתובת אימייל</label>
+        <input type="email" id="auth-email" placeholder="name@mail.com" />
       </div>
-      <div id="tab-signup" style="display:none">
-        <div class="field"><label>שם מלא</label><input type="text" id="signup-name" placeholder="ישראל ישראלי" /></div>
-        <div class="field"><label>אימייל</label><input type="email" id="signup-email" placeholder="you@example.com" /></div>
-        <div class="field"><label>סיסמה</label><input type="password" id="signup-password" placeholder="לפחות 6 תווים" onkeydown="if(event.key==='Enter')handleSignup()" /></div>
-        <button class="btn-primary" id="btn-signup" onclick="handleSignup()">יצירת חשבון</button>
+      <div class="field">
+        <label>סיסמת משפחה</label>
+        <input type="password" id="auth-password" placeholder="הקש את הסיסמה המשותפת" />
       </div>
+      <button class="btn-primary" id="btn-auth-submit" onclick="handleAuth()">התחברות</button>
+      <div class="auth-toggle" id="auth-toggle-mode" onclick="toggleAuthMode()">מקימים קבוצה משפחתית חדשה? לחץ כאן</div>
     </div>
   </div>
 
@@ -260,25 +227,26 @@
     <div class="dash-header">
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="dash-greeting">שלום,</div>
-          <div class="dash-name" id="dash-username">–</div>
-          <div class="dash-tagline">הרשימות המשותפות שלנו <span class="realtime-dot" title="מחובר בזמן אמת"></span></div>
+          <div class="dash-greeting">שלום, <span id="dash-user-display">–</span></div>
+          <div class="dash-name">המשפחה שלנו</div>
+          <div class="dash-tagline">רשימות ומשימות מאובטחות</div>
         </div>
-        <div style="position:relative">
-          <div class="user-btn" id="user-btn" onclick="toggleUserMenu()">י</div>
-          <div class="user-dropdown" id="user-dropdown">
-            <div class="user-email" id="user-email-display">–</div>
-            <div class="user-dropdown-item danger" onclick="handleLogout()">🚪 יציאה</div>
-          </div>
-        </div>
+        <button class="user-btn" onclick="handleLogout()">🚪 יציאה</button>
       </div>
     </div>
+    
     <div class="dash-content">
-      <div class="section-title">הרשימות שלי</div>
+      <div class="tabs-container">
+        <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">הכל</button>
+        <button class="tab-btn" id="tab-shared" onclick="switchTab('shared')">👥 משותף</button>
+        <button class="tab-btn" id="tab-private" onclick="switchTab('private')">🔒 אישי שלי</button>
+      </div>
+
+      <div class="section-title" id="grid-title">כל הרשימות שלי</div>
       <div class="lists-grid" id="lists-grid"></div>
       <div class="empty-state" id="lists-empty" style="display:none">
-        <div class="empty-state-icon">📋</div>
-        <div class="empty-state-text">אין רשימות עדיין.<br/>לחץ על הכפתור למטה כדי ליצור אחת.</div>
+        <div style="font-size:3rem; margin-bottom:12px;">📋</div>
+        <div>אין כאן רשימות בקטגוריה הזו.</div>
       </div>
     </div>
     <button class="fab" onclick="openCreateListModal()">＋ רשימה חדשה</button>
@@ -299,53 +267,50 @@
         </div>
       </div>
       <div class="list-actions">
-        <button class="btn-outline" onclick="openShareModal()">👤 שיתוף</button>
-        <button class="btn-outline" onclick="clearDone()">🧹 ניקוי</button>
-        <button class="btn-outline btn-danger-outline" onclick="deleteEntireList()" style="color:var(--red);">🗑️ מחק רשימה</button>
+        <button class="btn-outline" onclick="clearDone()">🧹 ניקוי פריטים שבוצעו</button>
+        <button class="btn-outline btn-danger" onclick="deleteEntireList()">🗑️ מחיקת רשימה</button>
       </div>
     </div>
     <div class="list-content">
       <div class="add-item-bar">
-        <input type="text" id="new-item-input" placeholder="הוסף פריט..." onkeydown="if(event.key==='Enter')addItem()" />
+        <input type="text" id="new-item-input" placeholder="הוסף פריט חדש..." onkeydown="if(event.key==='Enter')addItem()" />
         <button class="btn-add" onclick="addItem()">+</button>
       </div>
       <div class="progress-wrap">
         <div class="progress-label"><span>התקדמות</span><span id="progress-text">0 / 0</span></div>
-        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
       <div class="items-list" id="items-list"></div>
-      <div class="empty-state" id="items-empty" style="display:none">
-        <div class="empty-state-icon">✅</div>
-        <div class="empty-state-text">הרשימה ריקה.<br/>הוסף פריטים בתיבה למעלה.</div>
-      </div>
     </div>
   </div>
 
   <div class="modal-overlay" id="modal-create-list">
     <div class="modal">
       <div class="modal-title">רשימה חדשה</div>
-      <div class="modal-sub">בחר שם ואמוג'י לרשימה</div>
-      <div class="modal-field"><label>שם הרשימה</label><input type="text" id="new-list-name" placeholder='למשל: "סופר שבוע"' onkeydown="if(event.key==='Enter')createList()" /></div>
-      <div class="modal-field"><label>בחר אמוג'י</label><div class="emoji-picker" id="emoji-picker"></div></div>
+      <div class="modal-sub">בחר את סוג הרשימה ורמת הפרטיות</div>
+      
+      <label style="display:block; font-size:.82rem; font-weight:600; margin-bottom:4px;">סוג הרשימה</label>
+      <div class="privacy-selector">
+        <div class="privacy-option selected" id="p-opt-shared" onclick="selectPrivacy('shared')">
+          <div>👥</div>
+          <div style="font-weight:600; color:var(--text)">משותפת</div>
+          <div>כל המשפחה רואה ועורכת</div>
+        </div>
+        <div class="privacy-option" id="p-opt-private" onclick="selectPrivacy('private')">
+          <div>🔒</div>
+          <div style="font-weight:600; color:var(--text)">אישית</div>
+          <div>רק אתה יכול לראות</div>
+        </div>
+      </div>
+
+      <div class="modal-field" style="margin-bottom:14px;">
+        <label style="display:block; font-size:.82rem; font-weight:600; margin-bottom:6px;">שם הרשימה</label>
+        <input type="text" id="new-list-name" style="width:100%; padding:13px; background:var(--surface2); border-radius:var(--radius-sm);" placeholder='למשל: "משימות שלי", "קניות לסופר"' onkeydown="if(event.key==='Enter')createList()" />
+      </div>
+      <div class="modal-field"><label style="display:block; font-size:.82rem; font-weight:600; margin-bottom:6px;">בחר אמוג'י</label><div class="emoji-picker" id="emoji-picker"></div></div>
       <div class="modal-btns">
         <button class="btn-cancel" onclick="closeModal('modal-create-list')">ביטול</button>
-        <button class="btn-confirm" id="btn-create-list" onclick="createList()">יצירה</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modal-share">
-    <div class="modal">
-      <div class="modal-title">שיתוף רשימה</div>
-      <div class="modal-sub" id="share-modal-sub">שתף עם בני משפחה</div>
-      <div class="modal-field"><label>אימייל של המשתמש</label><input type="email" id="share-email-input" placeholder="family@example.com" onkeydown="if(event.key==='Enter')shareList()" /></div>
-      <div id="shared-with-wrap" style="margin-top:8px;display:none">
-        <div class="section-title" style="margin-bottom:6px">משותף עם</div>
-        <div class="shared-chips" id="shared-chips"></div>
-      </div>
-      <div class="modal-btns">
-        <button class="btn-cancel" onclick="closeModal('modal-share')">סגירה</button>
-        <button class="btn-confirm" id="btn-share" onclick="shareList()">שיתוף</button>
+        <button class="btn-confirm" onclick="createList()">ליצור רשימה</button>
       </div>
     </div>
   </div>
@@ -354,15 +319,10 @@
 </div>
 
 <script type="module">
-import { initializeApp }                               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword,
-         signInWithEmailAndPassword, signOut,
-         onAuthStateChanged, updateProfile }           from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getDatabase, ref, push, set, update, remove,
-         onValue, get, query,
-         orderByChild, equalTo }                       from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getDatabase, ref, push, set, update, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-/* ── Firebase Config ─────────────────────────────────── */
 const firebaseConfig = {
   apiKey:            "AIzaSyDOt-0A4PMIMwzv91bCx0gDrhqGrp3J6K0",
   authDomain:        "harel-45470.firebaseapp.com",
@@ -373,206 +333,221 @@ const firebaseConfig = {
   appId:             "1:612584449921:web:1a0c53879559ef593cea80"
 };
 
-const app      = initializeApp(firebaseConfig);
-const auth     = getAuth(app);
-const db       = getDatabase(app);
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getDatabase(app);
 
-/* ── State ───────────────────────────────────────────── */
-let currentUser    = null;
-let currentListId  = null;
-let listsUnsubscribe = null;   // detach listener on logout
-let itemsUnsubscribe = null;   // detach listener on back
+// State Variables
+let isLoginMode = true;
+let currentUser = null;
+let userData    = {};
+let currentTab  = 'all'; 
+let allLists    = [];
+let currentListId = null;
+let currentListScope = 'shared'; 
 
-/* ── Utilities ───────────────────────────────────────── */
+let sharedListener = null;
+let privateListener = null;
+let itemsListener = null;
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
+  setTimeout(() => t.classList.remove('show'), 2500);
 }
-window.showToast = showToast;
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + id).classList.add('active');
 }
-window.showScreen = showScreen;
 
-function openModal(id)  { document.getElementById(id).classList.add('open'); }
-window.openModal = openModal;
+window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-window.closeModal = closeModal;
+// Toggle Login / Signup Mode UI
+window.toggleAuthMode = () => {
+  isLoginMode = !isLoginMode;
+  document.getElementById('field-username').style.display = isLoginMode ? 'none' : 'block';
+  document.getElementById('auth-title').textContent = isLoginMode ? 'התחברות למשפחה' : 'רישום בן משפחה חדש';
+  document.getElementById('auth-subtitle').textContent = isLoginMode ? 'מחוברים יחד בעזרת סיסמת משפחה משותפת' : 'הגדר את השם שלך ורשום את המכשיר עם סיסמת המשפחה';
+  document.getElementById('btn-auth-submit').textContent = isLoginMode ? 'התחברות' : 'סיום הרשמה והצטרפות';
+  document.getElementById('auth-toggle-mode').textContent = isLoginMode ? 'מקימים קבוצה משפחתית חדשה? לחץ כאן' : 'כבר רשום? עבור למסך התחברות';
+};
 
-function setLoading(show) {
-  document.getElementById('loading-overlay').classList.toggle('hidden', !show);
-}
-window.setLoading = setLoading;
-
-function setBtn(id, loading, label) {
-  const b = document.getElementById(id);
-  if (!b) return;
-  b.disabled = loading;
-  b.innerHTML = loading ? '<div class="spinner" style="width:20px;height:20px;border-width:2px"></div>' : label;
-}
-window.setBtn = setBtn;
-
-function escapeHtml(t) {
-  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-window.escapeHtml = escapeHtml;
-
-/* ── Auth ────────────────────────────────────────────── */
-function switchTab(tab) {
-  document.querySelectorAll('.auth-tab').forEach((t,i) =>
-    t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='signup'&&i===1))
-  );
-  document.getElementById('tab-login').style.display  = tab==='login'  ? '' : 'none';
-  document.getElementById('tab-signup').style.display = tab==='signup' ? '' : 'none';
-  document.getElementById('auth-err').classList.remove('show');
-}
-window.switchTab = switchTab;
-
-function showAuthErr(msg) {
-  const el = document.getElementById('auth-err');
-  el.textContent = msg; el.classList.add('show');
-}
-window.showAuthErr = showAuthErr;
-
-async function handleLogin() {
-  const email = document.getElementById('login-email').value.trim().toLowerCase();
-  const pass  = document.getElementById('login-password').value;
-  if (!email || !pass) return showAuthErr('אנא הכנס אימייל וסיסמה');
-  setBtn('btn-login', true);
-  try {
-    await signInWithEmailAndPassword(auth, email, pass);
-  } catch(e) {
-    setBtn('btn-login', false, 'כניסה לחשבון');
-    const msgs = {
-      'auth/user-not-found':   'משתמש עם אימייל זה לא קיים',
-      'auth/wrong-password':   'סיסמה שגויה',
-      'auth/invalid-email':    'כתובת אימייל לא תקינה',
-      'auth/too-many-requests':'יותר מדי ניסיונות, נסה שוב מאוחר יותר',
-      'auth/invalid-credential': 'אימייל או סיסמה שגויים'
-    };
-    showAuthErr(msgs[e.code] || 'שגיאה: ' + e.message);
-  }
-}
-window.handleLogin = handleLogin;
-
-async function handleSignup() {
-  const name  = document.getElementById('signup-name').value.trim();
-  const email = document.getElementById('signup-email').value.trim().toLowerCase();
-  const pass  = document.getElementById('signup-password').value;
-  if (!name || !email || pass.length < 6) return showAuthErr('אנא מלא את כל השדות (סיסמה: 6+ תווים)');
-  setBtn('btn-signup', true);
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    await updateProfile(cred.user, { displayName: name });
-    await set(ref(db, `users/${cred.user.uid}`), { name, email, uid: cred.user.uid });
-    showToast(`✅ ברוך הבא, ${name}!`);
-  } catch(e) {
-    setBtn('btn-signup', false, 'יצירת חשבון');
-    const msgs = {
-      'auth/email-already-in-use': 'אימייל זה כבר רשום',
-      'auth/invalid-email':        'כתובת אימייל לא תקינה',
-      'auth/weak-password':        'הסיסמה חלשה מדי'
-    };
-    showAuthErr(msgs[e.code] || 'שגיאה: ' + e.message);
-  }
-}
-window.handleSignup = handleSignup;
-
-async function handleLogout() {
-  document.getElementById('user-dropdown').classList.remove('open');
-  if (listsUnsubscribe) { listsUnsubscribe(); listsUnsubscribe = null; }
-  if (itemsUnsubscribe) { itemsUnsubscribe(); itemsUnsubscribe = null; }
-  await signOut(auth);
-}
-window.handleLogout = handleLogout;
-
-function toggleUserMenu() {
-  document.getElementById('user-dropdown').classList.toggle('open');
-}
-window.toggleUserMenu = toggleUserMenu;
-
-document.addEventListener('click', e => {
-  if (!e.target.closest('#user-btn') && !e.target.closest('#user-dropdown'))
-    document.getElementById('user-dropdown').classList.remove('open');
-});
-
-/* ── onAuthStateChanged ──────────────────────────────── */
-onAuthStateChanged(auth, async user => {
-  setLoading(false);
+// Monitor Auth Changes
+onAuthStateChanged(auth, async (user) => {
+  document.getElementById('loading-overlay').classList.add('hidden');
   if (user) {
-    currentUser = {
-      uid:   user.uid,
-      name:  user.displayName || user.email.split('@')[0],
-      email: user.email
-    };
-    await set(ref(db, `users/${user.uid}`), {
-      name:  currentUser.name,
-      email: currentUser.email,
-      uid:   currentUser.uid
-    });
-    document.getElementById('user-btn').textContent          = currentUser.name[0].toUpperCase();
-    document.getElementById('dash-username').textContent     = currentUser.name;
-    document.getElementById('user-email-display').textContent= currentUser.email;
-    setBtn('btn-login',  false, 'כניסה לחשבון');
-    setBtn('btn-signup', false, 'יצירת חשבון');
-    subscribeToMyLists();
-    showScreen('dashboard');
+    currentUser = user;
+    userData.name = localStorage.getItem('family_username') || 'בן משפחה';
+    
+    const userProfile = await get(ref(db, `users/${user.uid}`));
+    if (userProfile.exists()) {
+      const d = userProfile.val();
+      userData.name = d.name;
+      localStorage.setItem('family_username', d.name);
+    }
+    setupDashboard();
   } else {
     currentUser = null;
     showScreen('auth');
   }
 });
 
-/* ── Dashboard ───────────────────────────────────────── */
-function subscribeToMyLists() {
-  if (listsUnsubscribe) listsUnsubscribe();
-  const listsRef = ref(db, 'lists');
-  listsUnsubscribe = onValue(listsRef, snapshot => {
-    const all = snapshot.val() || {};
-    const myLists = Object.values(all).filter(l =>
-      l.ownerId === currentUser.uid ||
-      (l.sharedWith && Object.keys(l.sharedWith).includes(currentUser.uid))
-    );
-    renderDashboard(myLists);
+// Authentication Handling
+window.handleAuth = async () => {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value.trim(); 
+  const name = document.getElementById('auth-name').value.trim();
+
+  if (!email || !password || (!isLoginMode && !name)) {
+    showToast('בבקשה מלא את כל השדות בצורה תקינה');
+    return;
+  }
+
+  if (password.length < 6) {
+    showToast('סיסמת המשפחה חייבת להכיל לפחות 6 תווים');
+    return;
+  }
+
+  document.getElementById('loading-overlay').classList.remove('hidden');
+
+  try {
+    if (isLoginMode) {
+      await signInWithEmailAndPassword(auth, email, password);
+    } else {
+      const res = await createUserWithEmailAndPassword(auth, email, password);
+      await set(ref(db, `users/${res.user.uid}`), { name, email });
+      localStorage.setItem('family_username', name);
+    }
+    showToast('🔓 נכנסת למערכת בהצלחה!');
+  } catch (err) {
+    console.error(err);
+    if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+      showToast('סיסמת המשפחה שהוקלדה אינה נכונה');
+    } else {
+      showToast('שגיאה בתהליך: ' + err.message);
+    }
+  } finally {
+    document.getElementById('loading-overlay').classList.add('hidden');
+  }
+};
+
+window.handleLogout = () => {
+  if (sharedListener) sharedListener();
+  if (privateListener) privateListener();
+  if (itemsListener) itemsListener();
+  signOut(auth);
+  localStorage.clear();
+  showScreen('auth');
+};
+
+// Sync Dashboard Data
+function setupDashboard() {
+  document.getElementById('dash-user-display').textContent = userData.name;
+  showScreen('dashboard');
+
+  if (sharedListener) sharedListener();
+  if (privateListener) privateListener();
+
+  let sharedLists = [];
+  let privateLists = [];
+
+  const sharedRef = ref(db, `family_shared_space/lists`);
+  sharedListener = onValue(sharedRef, (snap) => {
+    const data = snap.val() || {};
+    sharedLists = Object.values(data).map(l => ({ ...l, scope: 'shared' }));
+    combineAndRender();
   });
+
+  const privateRef = ref(db, `users/${currentUser.uid}/personal_lists`);
+  privateListener = onValue(privateRef, (snap) => {
+    const data = snap.val() || {};
+    privateLists = Object.values(data).map(l => ({ ...l, scope: 'private' }));
+    combineAndRender();
+  });
+
+  function combineAndRender() {
+    allLists = [...sharedLists, ...privateLists];
+    renderGrid();
+  }
 }
 
-function renderDashboard(lists) {
-  const grid  = document.getElementById('lists-grid');
+// Switch Tabs
+window.switchTab = (tab) => {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  renderGrid();
+};
+
+function renderGrid() {
+  const grid = document.getElementById('lists-grid');
   const empty = document.getElementById('lists-empty');
   grid.innerHTML = '';
-  if (!lists || !lists.length) { empty.style.display = ''; return; }
+
+  let filtered = allLists;
+  if (currentTab === 'shared') {
+    filtered = allLists.filter(l => l.scope === 'shared');
+    document.getElementById('grid-title').textContent = '👥 רשימות משותפות למשפחה';
+  } else if (currentTab === 'private') {
+    filtered = allLists.filter(l => l.scope === 'private');
+    document.getElementById('grid-title').textContent = '🔒 רשימות ומשימות אישיות שלי';
+  } else {
+    document.getElementById('grid-title').textContent = 'כל הרשימות שלי';
+  }
+
+  if (!filtered.length) {
+    empty.style.display = '';
+    return;
+  }
   empty.style.display = 'none';
-  lists.forEach(list => {
-    const items    = list.items ? Object.values(list.items) : [];
-    const total    = items.length;
-    const done     = items.filter(i => i.done).length;
-    const isShared = list.sharedWith && Object.keys(list.sharedWith).length > 0;
+
+  filtered.forEach(list => {
+    const items = list.items ? Object.values(list.items) : [];
+    const total = items.length;
+    const done  = items.filter(i => i.done).length;
+    const isPrivate = list.scope === 'private';
+    
+    // Display metadata creator and creation date smoothly
+    const metaDetails = isPrivate 
+      ? `🔒 אישי שלי · ${list.createdDate || ''}` 
+      : `👥 מאת: ${list.createdBy || 'משפחה'} · ${list.createdDate || ''}`;
+
     const card = document.createElement('div');
     card.className = `list-card color-${list.color || 'green'}`;
     card.innerHTML = `
       <div class="list-card-icon">${list.emoji}</div>
       <div class="list-card-info">
-        <div class="list-card-name">${escapeHtml(list.name)}</div>
-        <div class="list-card-meta">${total} פריטים · ${done} הושלמו${isShared ? ' · 👥 משותף' : ''}</div>
+        <div class="list-card-name">
+          ${list.name}
+          <span class="badge-privacy ${isPrivate ? 'private' : 'shared'}">
+            ${isPrivate ? 'אישי' : 'משותף'}
+          </span>
+        </div>
+        <div class="list-card-meta">${metaDetails}</div>
+        <div class="list-card-meta" style="font-weight: 500; color: var(--text); opacity: 0.85; margin-top: 4px;">${total} פריטים · ${done} בוצעו</div>
       </div>
-      <div class="list-card-arrow">←</div>
+      <div style="color:var(--muted)">←</div>
     `;
-    card.onclick = () => openList(list.id);
+    card.onclick = () => openList(list.id, list.scope);
     grid.appendChild(card);
   });
 }
 
-/* ── Create List ─────────────────────────────────────── */
-const EMOJIS = ['🛒','🧹','🎉','📚','💊','🏋️','🍕','🐶','✈️','🎮','🌿','🔧'];
-const COLORS  = ['green','blue','purple','orange','red'];
+// Modal Creation Choices
+let chosenPrivacy = 'shared';
 let selectedEmoji = '🛒';
+const EMOJIS = ['🛒','🧹','🎉','📚','🍕','🐶','✈️','🎮','🌿','🔧','🏠','💡'];
+const COLORS = ['green','blue','purple','orange','red'];
 
-function openCreateListModal() {
+window.selectPrivacy = (p) => {
+  chosenPrivacy = p;
+  document.querySelectorAll('.privacy-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById(`p-opt-${p}`).classList.add('selected');
+};
+
+window.openCreateListModal = () => {
+  selectPrivacy('shared');
   selectedEmoji = '🛒';
   document.getElementById('new-list-name').value = '';
   const picker = document.getElementById('emoji-picker');
@@ -588,136 +563,153 @@ function openCreateListModal() {
     };
     picker.appendChild(btn);
   });
-  openModal('modal-create-list');
-}
-window.openCreateListModal = openCreateListModal;
+  document.getElementById('modal-create-list').classList.add('open');
+};
 
-async function createList() {
+window.createList = async () => {
   const name = document.getElementById('new-list-name').value.trim();
-  if (!name) { showToast('אנא הכנס שם לרשימה'); return; }
-  setBtn('btn-create-list', true, 'יוצר...');
-  const color    = COLORS[Math.floor(Math.random() * COLORS.length)];
-  const newRef   = push(ref(db, 'lists'));
-  const listData = { id: newRef.key, name, emoji: selectedEmoji, color, ownerId: currentUser.uid };
-  try {
-    await set(newRef, listData);
-    closeModal('modal-create-list');
-    showToast('✅ הרשימה נוצרה בהצלחה!');
-  } catch (e) {
-    showToast('שגיאה ביצירת הרשימה');
-  } finally {
-    setBtn('btn-create-list', false, 'יצירה');
-  }
-}
-window.createList = createList;
+  if (!name) return showToast('נא לבחור שם לרשימה');
 
-/* ── Open List View ──────────────────────────────────── */
-function openList(listId) {
+  const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+  let targetRef;
+
+  if (chosenPrivacy === 'private') {
+    targetRef = push(ref(db, `users/${currentUser.uid}/personal_lists`));
+  } else {
+    targetRef = push(ref(db, `family_shared_space/lists`));
+  }
+
+  // Generate current date string (DD/MM/YYYY)
+  const d = new Date();
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const year = d.getFullYear();
+  const formattedDate = `${day}/${month}/${year}`;
+
+  const newList = {
+    id: targetRef.key,
+    name,
+    emoji: selectedEmoji,
+    color,
+    createdBy: userData.name,
+    createdDate: formattedDate
+  };
+
+  await set(targetRef, newList);
+  document.getElementById('modal-create-list').classList.remove('open');
+  showToast(chosenPrivacy === 'private' ? '🔒 נוצרה רשימה אישית פרטית!' : '👥 נוצרה רשימה משותפת למשפחה!');
+};
+
+// Open List View
+function openList(listId, scope) {
   currentListId = listId;
-  if (itemsUnsubscribe) itemsUnsubscribe();
-  
-  const listRef = ref(db, `lists/${listId}`);
-  itemsUnsubscribe = onValue(listRef, snapshot => {
+  currentListScope = scope;
+  if (itemsListener) itemsListener();
+
+  const listPath = scope === 'private' 
+    ? `users/${currentUser.uid}/personal_lists/${listId}`
+    : `family_shared_space/lists/${listId}`;
+
+  itemsListener = onValue(ref(db, listPath), snapshot => {
     const list = snapshot.val();
     if (!list) { goBack(); return; }
-    
+
     document.getElementById('list-view-title').textContent = list.name;
     document.getElementById('list-hero-icon').textContent  = list.emoji;
     document.getElementById('list-hero-name').textContent  = list.name;
-    
+    document.getElementById('list-hero-meta').textContent  = scope === 'private' 
+      ? `🔒 רשימה פרטית רק שלך · נוצרה ב-${list.createdDate || ''}` 
+      : `👥 משותף למשפחה · מאת: ${list.createdBy || 'משפחה'} · נפתח ב-${list.createdDate || ''}`;
+
     const items = list.items ? Object.values(list.items) : [];
     renderItems(items);
-    updateProgress(items);
     
-    // Meta data setup
-    get(ref(db, `users/${list.ownerId}`)).then(uSnap => {
-      const ownerName = uSnap.exists() ? uSnap.val().name : "מישהו";
-      document.getElementById('list-hero-meta').textContent = `נוצר ע"י ${ownerName}`;
-    });
-    
+    const total = items.length;
+    const done  = items.filter(i => i.done).length;
+    const pct   = total > 0 ? (done / total) * 100 : 0;
+    document.getElementById('progress-text').textContent = `${done} / ${total}`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+
     showScreen('list');
   });
 }
 window.openList = openList;
 
-function goBack() {
-  if (itemsUnsubscribe) { itemsUnsubscribe(); itemsUnsubscribe = null; }
+window.goBack = () => {
+  if (itemsListener) { itemsListener(); itemsListener = null; }
   currentListId = null;
   showScreen('dashboard');
-}
-window.goBack = goBack;
+};
 
-/* ── Items Handling ──────────────────────────────────── */
+// Item Actions
 function renderItems(items) {
   const container = document.getElementById('items-list');
-  const empty = document.getElementById('items-empty');
   container.innerHTML = '';
-  
-  if (!items || !items.length) { empty.style.display = ''; return; }
-  empty.style.display = 'none';
-  
-  // Sort items: uncompleted first
+
+  if (!items.length) {
+    container.innerHTML = '<div class="empty-state">הרשימה ריקה כרגע...</div>';
+    return;
+  }
+
   items.sort((a,b) => a.done - b.done);
-  
+
   items.forEach(item => {
     const div = document.createElement('div');
     div.className = `task-item${item.done ? ' done' : ''}`;
     div.innerHTML = `
       <div class="checkbox${item.done ? ' checked' : ''}" onclick="toggleItem('${item.id}', ${item.done})"></div>
-      <div class="task-text">${escapeHtml(item.text)}</div>
+      <div class="task-text">
+        ${item.text}
+        ${currentListScope === 'shared' ? `<span class="task-meta">(${item.by || 'משפחה'})</span>` : ''}
+      </div>
       <button class="task-delete" onclick="deleteItem('${item.id}')">🗑️</button>
     `;
     container.appendChild(div);
   });
 }
 
-function updateProgress(items) {
-  const total = items.length;
-  const done = items.filter(i => i.done).length;
-  const pct = total > 0 ? (done / total) * 100 : 0;
-  
-  document.getElementById('progress-text').textContent = `${done} / ${total}`;
-  document.getElementById('progress-fill').style.width = `${pct}%`;
-}
-
-async function addItem() {
+window.addItem = async () => {
   const input = document.getElementById('new-item-input');
   const text = input.value.trim();
   if (!text) return;
-  
-  const itemRef = push(ref(db, `lists/${currentListId}/items`));
-  const newItem = { id: itemRef.key, text, done: false, createdAt: Date.now() };
-  
+
+  const basePath = currentListScope === 'private'
+    ? `users/${currentUser.uid}/personal_lists/${currentListId}/items`
+    : `family_shared_space/lists/${currentListId}/items`;
+
+  const itemRef = push(ref(db, basePath));
+  await set(itemRef, {
+    id: itemRef.key,
+    text,
+    done: false,
+    by: userData.name
+  });
+
   input.value = '';
-  try {
-    await set(itemRef, newItem);
-  } catch(e) {
-    showToast('שגיאה בהוספת פריט');
-  }
-}
-window.addItem = addItem;
+};
 
-async function toggleItem(itemId, currentStatus) {
-  try {
-    await update(ref(db, `lists/${currentListId}/items/${itemId}`), { done: !currentStatus });
-  } catch(e) {
-    showToast('שגיאה בעדכון הפריט');
-  }
-}
-window.toggleItem = toggleItem;
+window.toggleItem = async (itemId, currentStatus) => {
+  const basePath = currentListScope === 'private'
+    ? `users/${currentUser.uid}/personal_lists/${currentListId}/items/${itemId}`
+    : `family_shared_space/lists/${currentListId}/items/${itemId}`;
 
-async function deleteItem(itemId) {
-  try {
-    await remove(ref(db, `lists/${currentListId}/items/${itemId}`));
-  } catch(e) {
-    showToast('שגיאה במחיקת הפריט');
-  }
-}
-window.deleteItem = deleteItem;
+  await update(ref(db, basePath), { done: !currentStatus });
+};
 
-async function clearDone() {
-  if (!currentListId) return;
-  const snap = await get(ref(db, `lists/${currentListId}/items`));
+window.deleteItem = async (itemId) => {
+  const basePath = currentListScope === 'private'
+    ? `users/${currentUser.uid}/personal_lists/${currentListId}/items/${itemId}`
+    : `family_shared_space/lists/${currentListId}/items/${itemId}`;
+
+  await remove(ref(db, basePath));
+};
+
+window.clearDone = async () => {
+  const basePath = currentListScope === 'private'
+    ? `users/${currentUser.uid}/personal_lists/${currentListId}/items`
+    : `family_shared_space/lists/${currentListId}/items`;
+
+  const snap = await get(ref(db, basePath));
   if (!snap.exists()) return;
   
   const items = snap.val();
@@ -726,107 +718,23 @@ async function clearDone() {
     if (items[k].done) updates[k] = null;
   });
   
-  try {
-    await update(ref(db, `lists/${currentListId}/items`), updates);
-    showToast('🧹 הרשימה נוקתה מפריטים שהושלמו');
-  } catch(e) {
-    showToast('שגיאה בניקוי הרשימה');
-  }
-}
-window.clearDone = clearDone;
+  await update(ref(db, basePath), updates);
+  showToast('🧹 פריטים שהושלמו נוקו בהצלחה');
+};
 
-/* ── Delete Entire List ──────────────────────────────── */
-async function deleteEntireList() {
-  if (!currentListId) return;
-  if (!confirm('האם אתה בטוח שברצונך למחוק את הרשימה הזו לחלוטין?')) return;
-  
-  const listIdToDelete = currentListId;
-  goBack(); // Return to dashboard first
-  
-  try {
-    await remove(ref(db, `lists/${listIdToDelete}`));
-    showToast('🗑️ הרשימה נמחקה בהצלחה');
-  } catch(e) {
-    showToast('שגיאה במחיקת הרשימה');
-  }
-}
-window.deleteEntireList = deleteEntireList;
+window.deleteEntireList = async () => {
+  if (!confirm('האם למחוק לחלוטין את הרשימה הזו?')) return;
+  const idToDelete = currentListId;
+  const scopeToDelete = currentListScope;
+  goBack();
 
-/* ── Share List Modal & Action ────────────────────────── */
-async function openShareModal() {
-  if (!currentListId) return;
-  document.getElementById('share-email-input').value = '';
-  
-  const listSnap = await get(ref(db, `lists/${currentListId}`));
-  const list = listSnap.val();
-  
-  const chipsWrap = document.getElementById('shared-with-wrap');
-  const chipsContainer = document.getElementById('shared-chips');
-  chipsContainer.innerHTML = '';
-  
-  if (list.sharedWith && Object.keys(list.sharedWith).length > 0) {
-    chipsWrap.style.display = '';
-    Object.keys(list.sharedWith).forEach(uid => {
-      const email = list.sharedWith[uid];
-      const chip = document.createElement('div');
-      chip.className = 'shared-chip';
-      chip.innerHTML = `<span>${email}</span><span class="chip-remove" onclick="unshareUser('${uid}')">×</span>`;
-      chipsContainer.appendChild(chip);
-    });
-  } else {
-    chipsWrap.style.display = 'none';
-  }
-  
-  openModal('modal-share');
-}
-window.openShareModal = openShareModal;
+  const listPath = scopeToDelete === 'private'
+    ? `users/${currentUser.uid}/personal_lists/${idToDelete}`
+    : `family_shared_space/lists/${idToDelete}`;
 
-async function shareList() {
-  const emailInput = document.getElementById('share-email-input');
-  const targetEmail = emailInput.value.trim().toLowerCase();
-  if (!targetEmail) return;
-  
-  setBtn('btn-share', true, 'משתף...');
-  
-  try {
-    const usersSnap = await get(ref(db, 'users'));
-    const allUsers = usersSnap.val() || {};
-    const targetUser = Object.values(allUsers).find(u => u.email === targetEmail);
-    
-    if (!targetUser) {
-      showToast('❌ משתמש עם אימייל זה לא רשום באפליקציה');
-      return;
-    }
-    
-    if (targetUser.uid === currentUser.uid) {
-      showToast('שתפת כבר את עצמך... נסה אימייל אחר');
-      return;
-    }
-    
-    await update(ref(db, `lists/${currentListId}/sharedWith`), {
-      [targetUser.uid]: targetUser.email
-    });
-    
-    showToast('👥 הרשימה שותפה בהצלחה!');
-    openShareModal(); // refresh UI
-  } catch(e) {
-    showToast('שגיאה בשיתוף הרשימה');
-  } finally {
-    setBtn('btn-share', false, 'שיתוף');
-  }
-}
-window.shareList = shareList;
-
-async function unshareUser(targetUid) {
-  try {
-    await remove(ref(db, `lists/${currentListId}/sharedWith/${targetUid}`));
-    showToast('השיתוף הוסר');
-    openShareModal(); // refresh UI
-  } catch(e) {
-    showToast('שגיאה בהסרת השיתוף');
-  }
-}
-window.unshareUser = unshareUser;
+  await remove(ref(db, listPath));
+  showToast('🗑️ הרשימה נמחקה');
+};
 </script>
 </body>
 </html>
